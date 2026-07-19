@@ -1,5 +1,5 @@
 name = "Jupyter Notebook"
-grammar = "jupyter_json"
+grammar = "json"
 path_suffixes = ["ipynb"]
 autoclose_before = ",]}"
 brackets = [
