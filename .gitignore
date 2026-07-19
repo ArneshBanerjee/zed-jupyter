@@ -3,3 +3,4 @@ target/
 grammars/
 __pycache__/
 .venv/
+pr-screenshots/
