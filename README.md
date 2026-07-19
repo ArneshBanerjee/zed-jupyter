@@ -50,6 +50,32 @@ run `editor: toggle code actions` (`cmd-.` on macOS).
    cells** — the notebook is executed top-to-bottom by a Jupyter kernel and
    outputs are written into the file.
 
+## Enabling Zed's rendered notebook grid
+
+Zed ships a complete native notebook editor (VSCode-style cell grid with
+rendered markdown, per-cell run buttons, run-all, kernel picker, add/move
+cells, rich outputs) compiled into the release binary but gated behind a staff
+feature flag — or the `LOCAL_NOTEBOOK_DEV` environment variable.
+
+To enable it (already done on this machine):
+
+```sh
+# Takes effect for GUI apps launched from now on:
+launchctl setenv LOCAL_NOTEBOOK_DEV 1
+# Persist across reboots via a LaunchAgent:
+#   ~/Library/LaunchAgents/dev.zed.notebook-flag.plist
+```
+
+Restart Zed after setting it. `.ipynb` files then open in the rendered cell
+grid instead of raw JSON.
+
+**Caveat (upstream bug):** the grid only engages for notebooks opened inside a
+folder workspace. Opening a notebook directly (`zed foo.ipynb`) creates a
+single-file worktree whose relative path has no extension, so it falls back to
+raw JSON — open the containing folder instead. A fix is on the
+`notebook-grid-always-on` branch of the local Zed checkout (also removes the
+feature-flag gate entirely for from-source builds).
+
 ## How this compares to VSCode's notebook editor
 
 Zed's extension API (WASM plugins) can contribute languages, language servers,
