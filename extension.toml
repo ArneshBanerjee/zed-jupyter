@@ -9,7 +9,3 @@ repository = "https://github.com/ArneshBanerjee/zed-jupyter"
 [language_servers.jupyter-notebook-ls]
 name = "Jupyter Notebook Language Server"
 language = "Jupyter Notebook"
-
-[grammars.json]
-repository = "https://github.com/tree-sitter/tree-sitter-json"
-commit = "001c28d7a29832b06b0e831ec77845553c89b56d"

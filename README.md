@@ -10,7 +10,7 @@ with rich output rendering.
 
 | Capability | How |
 | --- | --- |
-| Open / highlight `.ipynb` | Registered "Jupyter Notebook" language (tree-sitter JSON grammar, outline of keys, folding) |
+| Open / highlight `.ipynb` | Registered "Jupyter Notebook" language (Zed's built-in JSON grammar, outline of keys, folding) |
 | Validate notebooks | Live diagnostics: JSON errors with positions, nbformat structural warnings |
 | Run cells interactively, rich outputs (plots, tables, errors) | Pair the notebook to a `# %%` percent script and use Zed's built-in REPL (`ctrl-shift-enter`), backed by real Jupyter kernels |
 | Run **all** cells and save outputs into the `.ipynb` | `Jupyter: Run all cells` code action (uses `jupyter nbconvert --execute`) |
@@ -92,7 +92,7 @@ strengths:
 
 ## Repository layout
 
-- `extension.toml` — extension manifest (language + language server + grammar).
+- `extension.toml` — extension manifest (language + language server).
 - `src/jupyter.rs` — WASM extension entry point; materializes and launches the
   bundled language server with your worktree's Python.
 - `server/zed_jupyter_ls.py` — the language server (pure stdlib LSP implementation).
